@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "server": "node server.js",
+    "client": "npm run dev --prefix public-frontend",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "keywords": [],
   "author": "",
@@ -17,5 +20,7 @@
     "express": "^5.2.1",
     "mongoose": "^9.7.3"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
 }
