@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aslam Autos - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Login View -->
+    <div id="login-view" class="view-container active">
+        <div class="login-card glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-car-side"></i>
+                <h2>Aslam Autos</h2>
+            </div>
+            <p class="subtitle">Admin Portal Access</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Login</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view-container hidden">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-car-side logo-icon"></i>
+                <h2>Aslam Autos</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fa-solid fa-car"></i> Cars Inventory</a></li>
+                <li><a href="#"><i class="fa-solid fa-users"></i> Users</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn btn-danger btn-block">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar glass-panel">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-cars" placeholder="Search cars...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <span class="username-display">Admin</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="content-header">
+                    <div>
+                        <h1>Cars Inventory</h1>
+                        <p class="text-muted">Manage your vehicle listings</p>
+                    </div>
+                    <button id="open-add-modal-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add New Car
+                    </button>
+                </div>
+
+                <div class="table-container glass-panel">
+                    <table id="cars-table">
+                        <thead>
+                            <tr>
+                                <th>Make</th>
+                                <th>Model</th>
+                                <th>Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cars-tbody">
+                            <!-- Cars will be injected here via JS -->
+                        </tbody>
+                    </table>
+                    <div id="loading-spinner" class="spinner-container">
+                        <div class="spinner"></div>
+                        <p>Loading cars...</p>
+                    </div>
+                    <div id="no-cars-msg" class="empty-state hidden">
+                        <i class="fa-solid fa-car-on"></i>
+                        <p>No cars found in inventory.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Car Modal (Add / Edit) -->
+    <div id="car-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Car</h3>
+                <button class="close-btn" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="car-form">
+                <input type="hidden" id="car-id">
+                <div class="form-group">
+                    <label for="car-make">Make</label>
+                    <input type="text" id="car-make" placeholder="e.g. Toyota" required>
+                </div>
+                <div class="form-group">
+                    <label for="car-model">Model</label>
+                    <input type="text" id="car-model" placeholder="e.g. Corolla" required>
+                </div>
+                <div class="form-group">
+                    <label for="car-year">Year</label>
+                    <input type="number" id="car-year" placeholder="e.g. 2023" min="1900" max="2100" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-car-btn">Save Car</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
